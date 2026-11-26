@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Christmas Village · Mövenpick Hotel Kigali, December 2026</title>
+  <meta name="description" content="A pre-Christmas family day at Mövenpick Hotel Kigali: supervised kids' games, Santa's grotto, a gift market and a lounge for parents. Organised by Ikaze PCO." />
+  <meta name="theme-color" content="#0f2417" />
+  <meta property="og:title" content="The Christmas Village" />
+  <meta property="og:description" content="A pre-Christmas family day at Mövenpick Hotel Kigali, December 2026." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <script>
+    // Decide before first paint whether the intro runs, so the site never flashes.
+    (function () {
+      var d = document.documentElement;
+      var skip =
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        sessionStorage.getItem('cv-intro-done') === '1' ||
+        /[?&]intro=off/.test(location.search) ||
+        (location.hash && location.hash.length > 1);
+      try {
+        var c = document.createElement('canvas');
+        if (!c.getContext('webgl2')) skip = true;
+      } catch (e) { skip = true; }
+      d.classList.add(skip ? 'no-intro' : 'has-intro');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ INTRO ============ -->
+  <div class="intro" id="intro" aria-label="Opening animation">
+    <div class="intro__stage" id="stage"></div>
+    <div class="intro__scrim" id="scrim"></div>
+    <div class="intro__veil" id="veil"></div>
+
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <svg class="loader__bauble" viewBox="0 0 120 150" aria-hidden="true">
+        <defs>
+          <clipPath id="bauble-clip"><circle cx="60" cy="88" r="52" /></clipPath>
+        </defs>
+        <path class="loader__hook" d="M60 4 v14" />
+        <rect class="loader__cap" x="48" y="18" width="24" height="16" rx="3" />
+        <g clip-path="url(#bauble-clip)">
+          <rect class="loader__fill" id="loader-fill" x="0" y="140" width="120" height="104" />
+          <path class="loader__band" d="M0 78 Q60 96 120 78" />
+        </g>
+        <circle class="loader__ring" cx="60" cy="88" r="52" />
+      </svg>
+      <p class="loader__pct"><span id="loader-pct">0</span>%</p>
+      <p class="loader__msg" id="loader-msg">Bringing in the tree</p>
+    </div>
+
+    <div class="gate" id="gate" hidden>
+      <p class="gate__kicker">Ikaze PCO presents</p>
+      <h2 class="gate__title">The Christmas Village</h2>
+      <p class="gate__at">at Mövenpick Hotel Kigali</p>
+      <div class="gate__actions">
+        <button class="btn btn--gold" id="enter-sound" type="button">Come in with music</button>
+        <button class="btn btn--quiet" id="enter-quiet" type="button">Come in quietly</button>
+      </div>
+    </div>
+
+    <div class="prompt" id="prompt" hidden>
+      <p class="prompt__text" id="prompt-text">Pick a present to open</p>
+      <button class="prompt__kbd" id="open-gift" type="button">Open the gold present</button>
+    </div>
+
+    <button class="intro__skip" id="skip" type="button">Skip intro</button>
+  </div>
+
+  <!-- ============ SITE ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="The Christmas Village, back to top">
+      <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 13h4L5 19h14l-3.5-6h4z"/><path d="M11 19h2v3h-2z"/></svg>
+      <span>The Christmas Village</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#whats-on">What's on</a>
+      <a href="#kids">Kids</a>
+      <a href="#parents">Parents</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#partners">Partners</a>
+    </nav>
+    <div class="nav__end">
+      <button class="sound" id="sound-toggle" type="button" aria-pressed="false" aria-label="Play music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sound__note" d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="sound__slash" d="M3 3l18 18"/></svg>
+      </button>
+      <a class="btn btn--gold btn--sm" data-book href="#tickets">Book tickets</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="hero__by">Ikaze PCO presents</p>
+        <h1 class="hero__title" id="hero-title"><span>The Christmas</span> <span>Village</span></h1>
+        <p class="hero__lede">A pre-Christmas day out for Kigali families. Kids play supervised games and meet Santa, parents slow down in the lounge and shop for gifts.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd data-field="date">December 2026</dd></div>
+          <div><dt>Where</dt><dd>Mövenpick Hotel Kigali</dd></div>
+          <div><dt>For</dt><dd>Families with kids aged 3 to 14</dd></div>
+        </dl>
+        <div class="hero__actions">
+          <a class="btn btn--gold" data-book href="#tickets">Book tickets</a>
+          <a class="link" href="#partners">Sponsor or exhibit</a>
+        </div>
+      </div>
+      <div class="hero__bell" aria-hidden="true">
+        <svg class="bell" viewBox="0 0 360 560">
+          <defs>
+            <linearGradient id="bell-metal" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#7a560c" />
+              <stop offset="0.28" stop-color="#e9c35b" />
+              <stop offset="0.42" stop-color="#f7dd8c" />
+              <stop offset="0.7" stop-color="#c8921f" />
+              <stop offset="1" stop-color="#6e4c0a" />
+            </linearGradient>
+            <linearGradient id="bell-lip" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#6e4c0a" />
+              <stop offset="0.35" stop-color="#d9a72e" />
+              <stop offset="1" stop-color="#5e400a" />
+            </linearGradient>
+            <radialGradient id="bell-inside" cx="0.5" cy="0" r="1">
+              <stop offset="0" stop-color="#3a2806" />
+              <stop offset="1" stop-color="#1a1203" />
+            </radialGradient>
+          </defs>
+
+          <!-- ribbon from the top of the page down to the bow -->
+          <rect class="bell__ribbon" x="171" y="0" width="18" height="214" />
+
+          <!-- chime lines, they flash when the clapper strikes -->
+          <g class="bell__ring bell__ring--left">
+            <path d="M58 392 q-22 -24 -14 -58" /><path d="M30 404 q-34 -36 -22 -88" />
+          </g>
+          <g class="bell__ring bell__ring--right">
+            <path d="M302 392 q22 -24 14 -58" /><path d="M330 404 q34 -36 22 -88" />
+          </g>
+
+          <g class="bell__swing">
+            <!-- clapper, swings a beat behind the bell -->
+            <g class="bell__clapper">
+              <path d="M180 300 V468" stroke="#5e400a" stroke-width="7" stroke-linecap="round" />
+              <circle cx="180" cy="474" r="20" fill="url(#bell-lip)" />
+            </g>
+            <!-- body -->
+            <path fill="url(#bell-inside)" d="M66 452 Q180 426 294 452 Q180 476 66 452 Z" />
+            <path fill="url(#bell-metal)" d="M180 222 C122 222 100 268 100 330 C100 392 90 424 58 448 Q50 456 62 458 Q180 432 298 458 Q310 456 302 448 C270 424 260 392 260 330 C260 268 238 222 180 222 Z" />
+            <path fill="url(#bell-lip)" d="M56 452 Q180 426 304 452 Q308 466 296 468 Q180 444 64 468 Q52 466 56 452 Z" />
+            <path fill="#fff" opacity="0.28" d="M136 250 C118 272 114 310 114 350 C114 380 110 400 98 418 C124 396 128 360 128 322 C128 290 130 266 136 250 Z" />
+            <rect x="166" y="206" width="28" height="24" rx="6" fill="url(#bell-lip)" />
+            <!-- holly -->
+            <path fill="#2f6b3a" d="M180 226 C160 206 134 214 120 202 C128 222 116 230 132 240 C150 236 166 240 180 226 Z" />
+            <path fill="#245a2f" d="M180 226 C200 206 226 214 240 202 C232 222 244 230 228 240 C210 236 194 240 180 226 Z" />
+            <circle cx="170" cy="222" r="10" fill="#c0352b" />
+            <circle cx="190" cy="222" r="10" fill="#c0352b" />
+            <circle cx="180" cy="210" r="10" fill="#d8443a" />
+            <!-- bow -->
+            <path class="bell__bow" d="M180 204 C150 170 112 176 118 204 C122 224 158 216 180 204 Z M180 204 C210 170 248 176 242 204 C238 224 202 216 180 204 Z" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" aria-labelledby="about-title">
+      <h2 class="about__title" id="about-title">One afternoon, two kinds of holiday</h2>
+      <div class="about__cols">
+        <div>
+          <h3>For the kids</h3>
+          <p>Games, crafts and a visit to Santa's grotto, run by uniformed marshals inside a fenced zone with one way in and out.</p>
+        </div>
+        <div>
+          <h3>For the grown-ups</h3>
+          <p>Bean bags with a clear view of the kids' zone, a DJ, coffee and mocktails, a gift market of local makers, and good company from across Kigali.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP / ZONES -->
+    <section class="zones" id="whats-on" aria-labelledby="zones-title">
+      <div class="zones__head">
+        <h2 id="zones-title">Find your way around</h2>
+        <p>Five tents around the pool deck and gardens of Mövenpick Hotel Kigali. Pick one to see what happens there.</p>
+      </div>
+      <div class="zones__body">
+        <figure class="aerial">
+          <picture>
+            <source type="image/webp" srcset="/image/aerial-1200.webp 1200w, /image/aerial-2000.webp 2000w" sizes="(max-width: 860px) 100vw, 60vw" />
+            <img src="/image/aerial-1200.jpg" srcset="/image/aerial-1200.jpg 1200w, /image/aerial-2000.jpg 2000w" sizes="(max-width: 860px) 100vw, 60vw"
+                 width="2000" height="1500" loading="lazy" decoding="async"
+                 alt="Aerial view of the Mövenpick Hotel Kigali pool deck and gardens, with the five village zones marked" />
+          </picture>
+          <!-- pins: --x / --y are percentages of the photo's width and height -->
+          <button class="pin pin--start pin--below" type="button" data-zone="market" style="--x: 7%; --y: 32%" tabindex="-1" aria-hidden="true"><span class="pin__dot"></span><span class="pin__label">Sponsor exhibition</span></button>
+          <button class="pin" type="button" data-zone="hub" style="--x: 26%; --y: 30.5%" tabindex="-1" aria-hidden="true"><span class="pin__dot"></span><span class="pin__label">Main hub</span></button>
+          <button class="pin" type="button" data-zone="entrance" style="--x: 39.5%; --y: 47%" tabindex="-1" aria-hidden="true"><span class="pin__dot"></span><span class="pin__label">Entrance</span></button>
+          <button class="pin" type="button" data-zone="grotto" style="--x: 50%; --y: 24.5%" tabindex="-1" aria-hidden="true"><span class="pin__dot"></span><span class="pin__label">Santa's grotto</span></button>
+          <button class="pin pin--end" type="button" data-zone="arena" style="--x: 92%; --y: 28%" tabindex="-1" aria-hidden="true"><span class="pin__dot"></span><span class="pin__label">Kids' arena</span></button>
+        </figure>
+        <div class="zones__side">
+        <div class="zones__list" role="tablist" aria-label="Zones">
+          <button role="tab" aria-selected="true" data-zone="entrance" id="tab-entrance" aria-controls="zone-panel">Entrance archway</button>
+          <button role="tab" aria-selected="false" data-zone="hub" id="tab-hub" aria-controls="zone-panel" tabindex="-1">Main hub</button>
+          <button role="tab" aria-selected="false" data-zone="arena" id="tab-arena" aria-controls="zone-panel" tabindex="-1">Kids' gaming arena</button>
+          <button role="tab" aria-selected="false" data-zone="grotto" id="tab-grotto" aria-controls="zone-panel" tabindex="-1">Santa's grotto and tattoo nook</button>
+          <button role="tab" aria-selected="false" data-zone="market" id="tab-market" aria-controls="zone-panel" tabindex="-1">Sponsor showroom and gift market</button>
+        </div>
+        <div class="zones__panel" id="zone-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KIDS -->
+    <section class="kids" id="kids" aria-labelledby="kids-title">
+      <div class="section-head">
+        <h2 id="kids-title">Eight games for the kids</h2>
+        <p>Little ones (3 to 6) and older kids (7 to 14) play in separate groups, so everyone gets a fair turn.</p>
+      </div>
+      <ul class="games" role="list">
+        <li><figure class="arch" data-photo="ring-toss"><img src="/photos/ring-toss.webp" alt="A boy throwing a ring onto a post on the lawn" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Ring toss</span></li>
+        <li><figure class="arch" data-photo="video-games"><img src="/photos/video-games.webp" alt="Two children playing video games with controllers" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Video games</span></li>
+        <li><figure class="arch" data-photo="bouncy-castle"><img src="/photos/bouncy-castle.webp" alt="A girl climbing through a colourful bouncy castle" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Bouncy castle</span></li>
+        <li><figure class="arch" data-photo="pop-a-shot"><img src="/photos/pop-a-shot.webp" alt="An arcade basketball hoop lit in neon" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Pop-a-shot</span></li>
+        <li><figure class="arch" data-photo="sack-race"><img src="/photos/sack-race.webp" alt="Children hopping in sacks on a race track" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Sack race</span></li>
+        <li><figure class="arch" data-photo="soap-football"><img src="/photos/soap-football.webp" alt="Boys kicking a ball across a wet, splashing pitch" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Soap football</span></li>
+        <li><figure class="arch" data-photo="trampoline"><img src="/photos/trampoline.webp" alt="Children jumping on a netted trampoline" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Trampoline</span></li>
+        <li><figure class="arch" data-photo="face-painting"><img src="/photos/face-painting.webp" alt="A smiling girl with festive face paint" width="900" height="1200" loading="lazy" decoding="async" /></figure><span>Face painting</span></li>
+      </ul>
+      <div class="extras">
+        <div>
+          <h3>Santa's workshop</h3>
+          <p>Painting, cookie decorating, face painting and temporary festive tattoos.</p>
+        </div>
+        <div>
+          <h3>Meet Santa</h3>
+          <p>A photo in the grotto with Santa Claus himself.</p>
+        </div>
+        <div>
+          <h3>Lawn games</h3>
+          <p>Giant Jenga, Connect Four and tug of war between families.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARENTS -->
+    <section class="parents" id="parents" aria-labelledby="parents-title">
+      <figure class="arch arch--wide" data-photo="lounge"><img src="/photos/lounge.webp" alt="Colourful bean bags on a garden lawn" width="960" height="1200" loading="lazy" decoding="async" /></figure>
+      <div class="parents__text">
+        <h2 id="parents-title">Meanwhile, in the lounge</h2>
+        <p>Sink into a bean bag with a direct view of the stage and the kids' zone. A DJ plays for the grown-ups, while the family MC, a roaming magician and live acoustic carols keep the afternoon moving.</p>
+        <dl class="pairs">
+          <div><dt>DJ</dt><dd>A DJ playing for the grown-ups in the lounge</dd></div>
+          <div><dt>Refreshment bar</dt><dd>Mocktails, coffee and light bites for adults</dd></div>
+          <div><dt>Snack counter</dt><dd>A separate counter just for the kids</dd></div>
+          <div><dt>Gift market</dt><dd>Six to ten stalls: toys, Made in Rwanda clothing, jewellery, cosmetics, art boards, local crafts, yoghurt and ice cream</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- TICKETS -->
+    <section class="tickets" id="tickets" aria-labelledby="tickets-title">
+      <div class="section-head">
+        <h2 id="tickets-title">Pick your wristband</h2>
+        <p>Every child gets a wristband at the door. Its colour tells our marshals which games are included.</p>
+      </div>
+      <div class="bands">
+        <article class="band band--green" aria-labelledby="classic-title">
+          <div class="band__strap" aria-hidden="true"><span>The Christmas Village</span><span>Classic</span><span>The Christmas Village</span><span>Classic</span><span>The Christmas Village</span></div>
+          <h3 id="classic-title">Classic</h3>
+          <p class="band__price" data-field="prices.classic">Price to be announced</p>
+          <ul>
+            <li>Any 4 of the 8 kids' games</li>
+            <li>1 festive face painting</li>
+            <li>Lounge with DJ, stage and gift market</li>
+          </ul>
+        </article>
+        <article class="band band--gold" aria-labelledby="premium-title">
+          <div class="band__strap" aria-hidden="true"><span>The Christmas Village</span><span>Premium</span><span>The Christmas Village</span><span>Premium</span><span>The Christmas Village</span></div>
+          <h3 id="premium-title">Premium</h3>
+          <p class="band__price" data-field="prices.premium">Price to be announced</p>
+          <ul>
+            <li>All 8 kids' games</li>
+            <li>Festive face painting</li>
+            <li>Lounge with DJ, stage and gift market</li>
+          </ul>
+        </article>
+      </div>
+      <div class="bundle">
+        <p><strong>Family early-bird.</strong> Two adults and two kids at a lower price when you book early. <span data-field="prices.familyBundle" data-empty="">Price to be announced.</span></p>
+        <a class="btn btn--pine" data-book href="#tickets">Book tickets</a>
+      </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section class="safety" id="safety" aria-labelledby="safety-title">
+      <h2 id="safety-title">How we look after your kids</h2>
+      <dl class="safety__list">
+        <div><dt>One way in, one way out</dt><dd>The kids' arena and Santa's grotto are fenced, with a single staffed check-in point. Parent and child wristbands match.</dd></div>
+        <div><dt>Marshals in every zone</dt><dd>Vetted, uniformed attendants keep a strict adult-to-child ratio.</dd></div>
+        <div><dt>First aid by the entrance</dt><dd>A staffed first aid post that is also the meeting point if anyone gets separated.</dd></div>
+        <div><dt>Hotel security at the door</dt><dd>Bag checks with Mövenpick's security team. Only ticket holders, vetted vendors and staff come in.</dd></div>
+      </dl>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners" id="partners" aria-labelledby="partners-title">
+      <div class="partners__text">
+        <h2 id="partners-title">Put your brand in front of Kigali's families</h2>
+        <p>Sponsor booths line the walkway from the entrance to the lounge, the route every guest takes. We are also curating six to ten vendors for the gift market.</p>
+        <ul class="ticks" role="list">
+          <li>Sponsor showroom on the main walkway</li>
+          <li>Brand activation zone with family-friendly activities</li>
+          <li>Stalls in the holiday gift market</li>
+          <li>Branding on the main stage</li>
+        </ul>
+        <div class="hero__actions">
+          <a class="btn btn--gold" data-contact="sponsor" href="#contact">Talk to us about sponsoring</a>
+          <a class="link" data-contact="vendor" href="#contact">Apply for a stall</a>
+        </div>
+      </div>
+      <div class="partners__logos" aria-label="Sponsors">
+        <p class="muted">Our sponsors will be listed here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="foot__cta">
+      <div>
+        <h2 class="foot__title">Bring the whole family</h2>
+        <p class="foot__when"><span data-field="date">December 2026</span> at Mövenpick Hotel Kigali. Games and Santa for the kids, a lounge and DJ for you.</p>
+      </div>
+      <div class="foot__actions">
+        <a class="btn btn--gold" data-book href="#tickets">Book family tickets</a>
+        <a class="link" data-whatsapp href="#contact">Ask us on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="foot__grid">
+      <div class="foot__org">
+        <span class="logo logo--ikaze" role="img" aria-label="Ikaze PCO"></span>
+        <p class="muted">The Christmas Village is organised by Ikaze PCO.</p>
+      </div>
+      <div>
+        <h3 class="foot__h">Visit</h3>
+        <address class="foot__address">
+          Mövenpick Hotel Kigali<br />
+          <span data-field="address"></span><br />
+          <span data-field="date">December 2026</span>
+        </address>
+        <a class="link link--small" data-map href="#contact">Get directions</a>
+      </div>
+      <div>
+        <h3 class="foot__h">Contact</h3>
+        <ul class="foot__list" id="contact-list" role="list"></ul>
+      </div>
+      <nav aria-label="Footer">
+        <h3 class="foot__h">On this page</h3>
+        <ul class="foot__list" role="list">
+          <li><a href="#whats-on">What's on</a></li>
+          <li><a href="#kids">Kids' games</a></li>
+          <li><a href="#parents">Parents' lounge</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#safety">Safety</a></li>
+          <li><a href="#partners">Sponsors and vendors</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="foot__base">
+      <div class="foot__host">
+        <span class="muted">Hosted at</span>
+        <span class="logo logo--movenpick" role="img" aria-label="Mövenpick Hotels and Resorts"></span>
+      </div>
+      <div class="foot__fine muted">
+        <p>© 2026 Ikaze PCO. Photos of activities are illustrative.</p>
+        <p id="music-credit"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
